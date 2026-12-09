@@ -136,9 +136,77 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:28px 36px}
 footer small{font-size:12px;color:var(--muted)}
 
+.phn{display:none}
+.tl li.fold{display:none}
+.sum summary{list-style:none;cursor:pointer}
+.sum summary::-webkit-details-marker{display:none}
+.dock{display:none}
+@media(min-width:601px){.sum summary{display:none}}
+
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.preview .bling{margin-left:0;width:100%}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.ico{order:-1;width:88px;height:88px}.ico>i{font-size:34px}.ico .g2{font-size:18px;right:16px;top:16px}.ico .road{bottom:20px}}
-@media(max-width:480px){.ph span{font-size:12px}.ph span i{display:none}.box{padding:22px}.help span{display:none}.top{font-size:12px}}
+
+/* Mobile: status, phase and action fit the first screen */
+@media(max-width:600px){
+.wrap{padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.preview .wrap{gap:4px 10px;padding-block:6px}
+.preview label{font-size:12px;white-space:nowrap}
+.preview label span{display:none}
+.preview select{height:36px;font-size:16px;flex:1}
+.preview .bling{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top{height:32px;font-size:12px}
+header .wrap{height:60px}
+.logo{width:64px}
+.help span{display:none}
+.help{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;font-size:18px}
+.help i{margin:0}
+main{padding-block:16px 40px}
+.meta{margin-bottom:12px;gap:2px 12px}
+.meta h1{font-size:14px}.meta span{font-size:13px}
+
+.status{margin-inline:-20px;border-radius:0;padding:20px;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;align-items:center}
+.head,.head>div:first-child{display:contents}
+.ico{width:56px;height:56px;grid-row:1}
+.ico>i{font-size:24px}
+.ico .g2{font-size:13px;right:9px;top:9px}
+.ico .road{bottom:12px;height:1.5px}
+.ico .spark{font-size:7px}
+.pill{grid-row:1;grid-column:2;justify-self:start}
+.status h2{grid-column:1/-1;order:2;font-size:28px;margin:16px 0 0}
+.route{grid-column:1/-1;order:3;margin-top:18px;gap:4px}
+.status .phn{display:block;grid-column:1/-1;order:-1;margin:0 0 8px;font-size:14px;color:var(--body)}
+.phn b{color:var(--ink);font-weight:600}
+.ph .bar{height:10px}
+.ph span{display:none}
+.status p{grid-column:1/-1;order:4;margin-top:16px;font-size:15px}
+.eta{grid-column:1/-1;order:5;display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.eta b{display:inline;font-size:16px;margin-left:4px}
+.eta .upd{margin-top:4px;font-size:13px;color:var(--muted)}
+.eta .upd b{font-size:13px;font-weight:500;color:var(--muted)}
+#action{display:none}
+
+.grid{gap:16px;margin-top:16px}
+.box{margin-inline:-20px;border-radius:0;box-shadow:none;border-block:1px solid var(--line);padding:22px 20px}
+.box h3{font-size:17px;margin-bottom:16px}
+.tl li.fold{display:grid}
+.fold button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--brand);line-height:24px;min-height:24px}
+.fold button i{margin-left:6px;font-size:11px;transition:transform .2s cubic-bezier(.4,0,.2,1)}
+.tl:not(.closed) .fold button i{transform:rotate(180deg)}
+.tl.closed li.old{display:none}
+.tl li{padding-bottom:18px}
+.prod{grid-template-columns:64px minmax(0,1fr);padding-bottom:0;border:0}
+.prod img{width:64px;height:64px}
+.sum summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:12px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--brand)}
+.sum summary i{font-size:11px;transition:transform .2s cubic-bezier(.4,0,.2,1)}
+.sum[open] summary i{transform:rotate(180deg)}
+.sum dl{margin-top:8px}
+.talk{margin:16px -20px 0;border-radius:0;padding:24px 20px}
+.note{margin-top:16px}
+
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:12px max(20px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+.dock .cta{display:flex;justify-content:center;width:100%;margin:0}
+}
+@media(max-width:360px){.status h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.ico *,.now .dot::after{animation:none!important;opacity:1}.ph .bar i{transition:none}}
 </style>
 </head>
@@ -146,7 +214,7 @@ footer small{font-size:12px;color:var(--muted)}
 
 <div class="preview" role="region" aria-label="Prévia interna">
   <div class="wrap">
-    <label for="etapa"><b>Prévia</b> · ver a página na etapa</label>
+    <label for="etapa"><b>Prévia</b><span> · ver a página na etapa</span></label>
     <select id="etapa"></select>
     <span class="bling" id="bling"></span>
   </div>
@@ -194,11 +262,14 @@ footer small{font-size:12px;color:var(--muted)}
           <img src="assets/product-sofa-cama-flowin.png" alt="Sofá Cama Flowin em Cotelê Bege">
           <div><b>Sofá Cama Flowin em Cotelê Bege - 2 Lugares</b><span>1 unidade</span></div>
         </div>
-        <dl>
-          <div><dt>Entrega em</dt><dd>Rua das Acácias, 120, apto 52<br>Vila Mariana, São Paulo - SP</dd></div>
-          <div><dt>Pagamento</dt><dd>PIX · <span class="price">R$3.100,00</span></dd></div>
-          <div><dt>Frete</dt><dd>Grátis</dd></div>
-        </dl>
+        <details class="sum" id="sum" open>
+          <summary>Ver endereço e pagamento <i class="fa-solid fa-chevron-down"></i></summary>
+          <dl>
+            <div><dt>Entrega em</dt><dd>Rua das Acácias, 120, apto 52<br>Vila Mariana, São Paulo - SP</dd></div>
+            <div><dt>Pagamento</dt><dd>PIX · <span class="price">R$3.100,00</span></dd></div>
+            <div><dt>Frete</dt><dd>Grátis</dd></div>
+          </dl>
+        </details>
       </section>
       <section class="talk" id="ajuda">
         <h3>Ficou com alguma dúvida?</h3>
@@ -211,6 +282,8 @@ footer small{font-size:12px;color:var(--muted)}
 
   <p class="note">Pedido, endereço e datas são de exemplo.</p>
 </main>
+
+<div class="dock" id="dock"></div>
 
 <footer>
   <div class="wrap">
@@ -240,7 +313,7 @@ footer small{font-size:12px;color:var(--muted)}
      tag:'Preparando o envio', title:'Estamos embalando seu pedido', short:'Embalado e etiquetado',
      desc:'Seu sofá está sendo separado, embalado e etiquetado para a transportadora.'},
     {id:'coleta', phase:2, bling:'Romaneio / Coleta confirmada (909067, 746457, 909068)', when:'7 dez',
-     tag:'Pronto para envio', title:'Tudo pronto. Agora é com a transportadora.', short:'Aguardando a transportadora',
+     tag:'Pronto para envio', title:'Tudo pronto. Agora é com a transportadora.', short:'Aguardando coleta',
      desc:'A caixa está pronta e a coleta já foi agendada. Assim que a transportadora buscar, você recebe o link de rastreio.'},
     {id:'caminho', phase:2, bling:'Coletado / Em trânsito (909069, 570060)', when:'8 dez',
      tag:'A caminho', title:'Seu sofá está a caminho', short:'A caminho',
@@ -282,14 +355,16 @@ footer small{font-size:12px;color:var(--muted)}
 
     $('eta').innerHTML = done
       ? '<div>Entregue em<b>10 de dezembro</b></div>'
-      : `<div>Previsão de entrega<b>${ETA}</b></div><div>Atualizado em<b>${s.when}</b></div>`;
+      : `<div>Previsão de entrega<b>${ETA}</b></div><div class="upd">Atualizado em<b>${s.when}</b></div>`;
 
-    $('action').innerHTML = s.id === 'caminho'
-      ? '<a class="cta" href="#rastreio">Rastrear entrega <i class="fa-solid fa-arrow-right"></i></a>'
+    const track = '<a class="cta" href="#rastreio">Rastrear entrega <i class="fa-solid fa-arrow-right"></i></a>';
+    $('action').innerHTML = s.id === 'caminho' ? track
       : done ? '<a class="cta ghost" href="#ajuda">Falar com um consultor</a>' : '';
+    $('dock').innerHTML = s.id === 'caminho' ? track
+      : '<a class="cta" href="#ajuda">Falar com um consultor</a>';
 
     const phase = s.phase;
-    $('route').innerHTML = PHASES.map((p, i) => {
+    $('route').innerHTML = `<p class="phn">Fase ${phase + 1} de ${PHASES.length} · <b>${PHASES[phase]}</b></p>` + PHASES.map((p, i) => {
       const inPhase = STEPS.filter(x => x.phase === i);
       const k = inPhase.findIndex(x => x === s);
       const w = done || i < phase ? 100 : i > phase ? 0 : Math.round((k + 1) / inPhase.length * 100);
@@ -297,14 +372,31 @@ footer small{font-size:12px;color:var(--muted)}
       return `<div class="ph ${cls}"><div class="bar"><i style="width:${w}%"></i></div><span><i class="fa-solid ${PH_ICON[i]}"></i>${p}</span></div>`;
     }).join('');
 
-    $('tl').innerHTML = STEPS.map((x, i) => {
+    const tl = $('tl');
+    const fold = cur > 1
+      ? `<li class="fold past"><span class="dot"><i class="fa-solid fa-check"></i></span><button type="button" aria-expanded="false">${cur} etapas concluídas<i class="fa-solid fa-chevron-down"></i></button></li>`
+      : '';
+    tl.classList.toggle('closed', cur > 1);
+    tl.innerHTML = fold + STEPS.map((x, i) => {
       const st = i < cur || done ? 'past' : i === cur ? 'now' : 'next';
+      const old = cur > 1 && i < cur ? ' old' : '';
       const icon = st === 'past' ? '<i class="fa-solid fa-check"></i>' : '';
       const time = i <= cur ? `<time>${x.when}</time>` : '<time></time>';
-      const sub = i === cur && !done ? `<small>${x.desc}</small>` : '';
-      return `<li class="${st}"><span class="dot">${icon}</span><strong><i class="fa-solid ${ICON[x.id]}"></i>${x.short}</strong>${time}${sub}</li>`;
+      return `<li class="${st}${old}"><span class="dot">${icon}</span><strong><i class="fa-solid ${ICON[x.id]}"></i>${x.short}</strong>${time}</li>`;
     }).join('');
   }
+
+  $('tl').addEventListener('click', e => {
+    const b = e.target.closest('.fold button');
+    if (!b) return;
+    const open = $('tl').classList.toggle('closed') === false;
+    b.setAttribute('aria-expanded', String(open));
+  });
+
+  const mq = window.matchMedia('(max-width:600px)');
+  const syncSum = () => { $('sum').open = !mq.matches; };
+  syncSum();
+  mq.addEventListener ? mq.addEventListener('change', syncSum) : mq.addListener(syncSum);
 
   sel.addEventListener('change', () => { location.hash = sel.value; });
   window.addEventListener('hashchange', () => render(location.hash.slice(1)));
